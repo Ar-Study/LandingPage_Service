@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NusaService (DEMO) - Jasa Home Service AC, Hydro Vacuum & Detailing</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 12px rgba(34, 197, 94, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+        }
+        .pulse-wa { animation: pulse-ring 2s infinite; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-sky-500 selection:text-white">
+
+    <!-- BANNER PERINGATAN WEBSITE CONTOH / DEMO -->
+    <div class="bg-amber-500 text-slate-950 text-xs sm:text-sm font-semibold py-2.5 px-4 text-center border-b border-amber-600 flex items-center justify-center gap-2 sticky top-0 z-50 shadow-md">
+        <i data-lucide="alert-triangle" class="w-4 h-4 shrink-0 text-slate-950"></i>
+        <span><strong>PERHATIAN:</strong> Website ini hanya berupa <u>CONTOH / DEMO PORTFOLIO</u>. Tidak melayani pemesanan atau operasional sungguhan.</span>
+    </div>
+
+    <!-- PROMO BERJALAN & FLOATING COUNTDOWN BAR -->
+    <div class="bg-slate-900 text-slate-200 text-xs sm:text-sm py-2 px-4 text-center flex items-center justify-center gap-2 flex-wrap border-b border-slate-800">
+        <span class="bg-amber-500 text-slate-950 px-2 py-0.5 rounded text-xs font-black uppercase">Promo Simulasi</span>
+        <span>Diskon 15% untuk Paket Cuci ≥3 AC! Berakhir dalam:</span>
+        <span id="countdown" class="bg-slate-950 text-amber-400 font-mono px-2 py-0.5 rounded text-xs tracking-wider border border-slate-800">04j 32m 15s</span>
+    </div>
+
+    <!-- STATUS OPERASIONAL & AREA LAYANAN -->
+    <div class="bg-slate-950 text-slate-300 text-xs sm:text-sm py-2 px-4 border-b border-slate-800">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
+            <div id="service-status" class="flex items-center gap-2 font-medium"></div>
+            <div class="flex items-center gap-2 text-sky-400 font-semibold">
+                <span class="bg-rose-500/20 text-rose-400 border border-rose-500/30 px-2 py-0.5 rounded text-xs uppercase font-bold">Demo Area</span>
+                <span>Area Simulasi: Purwokerto & Sekitarnya</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- NAVIGASI -->
+    <nav class="sticky top-[41px] w-full bg-slate-900/95 backdrop-blur-md text-white z-40 border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex justify-between items-center">
+            <a href="#" class="text-2xl font-extrabold tracking-tight text-sky-400 flex items-center gap-2">
+                <i data-lucide="wrench" class="w-7 h-7 text-sky-400"></i>
+                <span>Nusa<span class="text-white">Service</span> <span class="text-xs bg-sky-500/20 text-sky-400 border border-sky-500/30 px-2 py-0.5 rounded uppercase font-bold tracking-normal">Demo</span></span>
+            </a>
+            
+            <div class="hidden lg:flex gap-6 font-medium text-xs uppercase tracking-wider text-slate-300">
+                <a href="#kalkulator" class="hover:text-sky-400 transition-colors">Kalkulator</a>
+                <a href="#layanan" class="hover:text-sky-400 transition-colors">Layanan</a>
+                <a href="#before-after" class="hover:text-sky-400 transition-colors">Hasil Kerja</a>
+                <a href="#sop" class="hover:text-sky-400 transition-colors">SOP & Garansi</a>
+                <a href="#testimoni" class="hover:text-sky-400 transition-colors">Review</a>
+                <a href="#faq" class="hover:text-sky-400 transition-colors">FAQ</a>
+            </div>
+
+            <a href="https://wa.me/6281234567890?text=Halo,%20saya%20mencoba%20demo%20website%20NusaService" target="_blank" class="bg-sky-500 hover:bg-sky-400 text-white px-5 py-2.5 rounded-full text-sm font-semibold transition-all shadow-md flex items-center gap-2">
+                <i data-lucide="phone-call" class="w-4 h-4"></i>
+                <span>Coba Call WA (Demo)</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="relative min-h-[70vh] flex items-center justify-center bg-slate-950 text-white py-16 overflow-hidden">
+        <div class="absolute inset-0 z-0 opacity-20 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&q=80');"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/80 to-transparent z-0"></div>
+
+        <div class="relative z-10 max-w-4xl mx-auto px-4 text-center" data-aos="fade-up">
+            <div class="inline-flex items-center gap-2 bg-amber-950/80 text-amber-400 border border-amber-500/40 px-3.5 py-1.5 rounded-full text-xs font-semibold mb-6 backdrop-blur-sm">
+                <i data-lucide="info" class="w-4 h-4"></i> Tampilan Contoh Landing Page Bisnis Home Service
+            </div>
+            <h1 class="text-3xl sm:text-5xl md:text-6xl font-extrabold leading-tight mb-6">
+                Jasa Home Service Profesional <br><span class="text-sky-400">Langsung Datang ke Rumah</span>
+            </h1>
+            <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto mb-8 leading-relaxed">
+                Solusi praktis Cuci AC, Hydro Vacuum Kasur, dan Auto Detailing. Tanpa ribet, jujur, dan harga transparan dihitung secara instan.
+            </p>
+
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
+                <a href="#kalkulator" class="w-full sm:w-auto bg-sky-500 hover:bg-sky-400 text-white px-8 py-4 rounded-xl font-bold text-base transition-all shadow-lg shadow-sky-500/20 flex items-center justify-center gap-2">
+                    <i data-lucide="calculator" class="w-5 h-5"></i> Hitung Estimasi Biaya
+                </a>
+                <a href="#pesan" class="w-full sm:w-auto bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 px-8 py-4 rounded-xl font-bold text-base transition-all flex items-center justify-center gap-2">
+                    <i data-lucide="calendar" class="w-5 h-5 text-emerald-400"></i> Simulasikan Order
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- KALKULATOR BIAYA INTERAKTIF -->
+    <section id="kalkulator" class="py-16 bg-white border-b border-slate-200">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6">
+            <div class="bg-slate-900 text-white rounded-3xl p-6 sm:p-10 shadow-2xl border border-slate-800" data-aos="fade-up">
+                <div class="text-center mb-8">
+                    <span class="text-sky-400 font-bold text-xs uppercase tracking-widest">Simulasi Instan</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">Kalkulator Estimasi Biaya</h2>
+                    <p class="text-slate-400 text-xs sm:text-sm mt-1">Pilih jenis layanan dan kuantitas untuk estimasi biaya akurat.</p>
+                </div>
+
+                <div class="space-y-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="calc-type" value="ac" checked onchange="calculatePrice()" class="peer hidden">
+                            <div class="p-4 rounded-xl bg-slate-800 border border-slate-700 peer-checked:border-sky-500 peer-checked:bg-sky-950/40 text-center transition-all">
+                                <i data-lucide="snowflake" class="w-6 h-6 mx-auto text-sky-400 mb-2"></i>
+                                <div class="font-bold text-sm">Cuci AC Split</div>
+                                <div class="text-xs text-slate-400">Rp 75.000 / unit</div>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="calc-type" value="hydro" onchange="calculatePrice()" class="peer hidden">
+                            <div class="p-4 rounded-xl bg-slate-800 border border-slate-700 peer-checked:border-sky-500 peer-checked:bg-sky-950/40 text-center transition-all">
+                                <i data-lucide="sparkles" class="w-6 h-6 mx-auto text-indigo-400 mb-2"></i>
+                                <div class="font-bold text-sm">Hydro Vacuum</div>
+                                <div class="text-xs text-slate-400">Rp 150.000 / kasur</div>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="calc-type" value="car" onchange="calculatePrice()" class="peer hidden">
+                            <div class="p-4 rounded-xl bg-slate-800 border border-slate-700 peer-checked:border-sky-500 peer-checked:bg-sky-950/40 text-center transition-all">
+                                <i data-lucide="car" class="w-6 h-6 mx-auto text-emerald-400 mb-2"></i>
+                                <div class="font-bold text-sm">Cuci & Wax Mobil</div>
+                                <div class="text-xs text-slate-400">Rp 120.000 / unit</div>
+                            </div>
+                        </label>
+                    </div>
+
+                    <div class="flex items-center justify-between bg-slate-800 p-4 rounded-xl border border-slate-700">
+                        <span class="text-sm font-semibold text-slate-300">Jumlah Unit / Items:</span>
+                        <div class="flex items-center gap-3">
+                            <button type="button" onclick="updateQty(-1)" class="w-9 h-9 bg-slate-700 hover:bg-slate-600 rounded-lg font-bold text-lg flex items-center justify-center">-</button>
+                            <span id="calc-qty" class="text-lg font-bold w-8 text-center">1</span>
+                            <button type="button" onclick="updateQty(1)" class="w-9 h-9 bg-slate-700 hover:bg-slate-600 rounded-lg font-bold text-lg flex items-center justify-center">+</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800 flex flex-col sm:flex-row justify-between items-center gap-4">
+                        <div>
+                            <div class="text-xs text-slate-400 uppercase font-semibold">Total Est. Biaya:</div>
+                            <div id="calc-total" class="text-3xl font-extrabold text-sky-400">Rp 75.000</div>
+                            <div id="calc-discount-note" class="text-[11px] text-emerald-400 hidden mt-0.5">✓ Diskon Paket ≥3 Unit Terpasang!</div>
+                        </div>
+                        <button onclick="orderFromCalc()" class="w-full sm:w-auto bg-emerald-500 hover:bg-emerald-400 text-slate-950 px-6 py-3.5 rounded-xl font-bold text-sm transition-all flex items-center justify-center gap-2">
+                            <i data-lucide="message-square" class="w-4 h-4"></i> Tes Format WA (Demo)
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BEFORE-AFTER SLIDER -->
+    <section id="before-after" class="py-20 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12" data-aos="fade-up">
+                <span class="text-sky-600 font-bold text-xs uppercase tracking-widest">Bukti Hasil Kerja</span>
+                <h2 class="text-3xl font-extrabold text-slate-900 mt-1">Perbandingan Before vs After</h2>
+                <p class="text-slate-500 text-sm mt-2">Geser slider untuk melihat kualitas pembersihan teknisi kami.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm" data-aos="fade-up">
+                    <h3 class="font-bold text-slate-900 mb-3 text-sm flex items-center gap-2">
+                        <i data-lucide="snowflake" class="w-4 h-4 text-sky-500"></i> Evaporator AC Berdebu vs Clean
+                    </h3>
+                    <div class="relative overflow-hidden rounded-xl h-64 select-none">
+                        <img src="https://images.unsplash.com/photo-1581094288338-2314dddb7ece?auto=format&fit=crop&q=80" class="absolute inset-0 w-full h-full object-cover filter grayscale contrast-125" alt="AC Before">
+                        <div id="after-clip-1" class="absolute inset-0 w-1/2 overflow-hidden border-r-2 border-white shadow-2xl">
+                            <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&q=80" class="absolute inset-0 w-full h-full object-cover max-w-none" style="width: 100%; height: 100%; object-fit: cover;" alt="AC After">
+                        </div>
+                        <input type="range" min="0" max="100" value="50" class="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize" oninput="updateCompareSlider(1, this.value)">
+                        <span class="absolute top-3 left-3 bg-slate-950/80 text-white text-[10px] font-bold px-2 py-1 rounded">BEFORE</span>
+                        <span class="absolute top-3 right-3 bg-sky-500/90 text-white text-[10px] font-bold px-2 py-1 rounded">AFTER</span>
+                    </div>
+                </div>
+
+                <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm" data-aos="fade-up" data-aos-delay="100">
+                    <h3 class="font-bold text-slate-900 mb-3 text-sm flex items-center gap-2">
+                        <i data-lucide="sparkles" class="w-4 h-4 text-indigo-500"></i> Hydro Vacuum Tungau Kasur
+                    </h3>
+                    <div class="relative overflow-hidden rounded-xl h-64 select-none">
+                        <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&q=80" class="absolute inset-0 w-full h-full object-cover filter brightness-75 contrast-150" alt="Kasur Before">
+                        <div id="after-clip-2" class="absolute inset-0 w-1/2 overflow-hidden border-r-2 border-white shadow-2xl">
+                            <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&q=80" class="absolute inset-0 w-full h-full object-cover max-w-none" style="width: 100%; height: 100%; object-fit: cover;" alt="Kasur After">
+                        </div>
+                        <input type="range" min="0" max="100" value="50" class="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize" oninput="updateCompareSlider(2, this.value)">
+                        <span class="absolute top-3 left-3 bg-slate-950/80 text-white text-[10px] font-bold px-2 py-1 rounded">BEFORE</span>
+                        <span class="absolute top-3 right-3 bg-indigo-500/90 text-white text-[10px] font-bold px-2 py-1 rounded">AFTER</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOP STEP-BY-STEP -->
+    <section id="sop" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12" data-aos="fade-up">
+                <span class="text-sky-600 font-bold text-xs uppercase tracking-widest">Standard Operational Procedure</span>
+                <h2 class="text-3xl font-extrabold text-slate-900 mt-1">5 Langkah Kerja Rapi & Aman</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
+                <div class="p-5 bg-slate-50 rounded-2xl border border-slate-200 relative" data-aos="fade-up">
+                    <span class="w-8 h-8 bg-sky-500 text-white rounded-lg flex items-center justify-center font-bold text-sm mb-3">1</span>
+                    <h3 class="font-bold text-slate-900 text-sm mb-1">Inspeksi Awal</h3>
+                    <p class="text-xs text-slate-600">Teknisi mengecek kondisi fisik & suhu unit sebelum pengerjaan.</p>
+                </div>
+                <div class="p-5 bg-slate-50 rounded-2xl border border-slate-200 relative" data-aos="fade-up" data-aos-delay="100">
+                    <span class="w-8 h-8 bg-sky-500 text-white rounded-lg flex items-center justify-center font-bold text-sm mb-3">2</span>
+                    <h3 class="font-bold text-slate-900 text-sm mb-1">Proteksi Area</h3>
+                    <p class="text-xs text-slate-600">Pemasangan terpal pelindung agar air/debu tidak mengotori lantai.</p>
+                </div>
+                <div class="p-5 bg-slate-50 rounded-2xl border border-slate-200 relative" data-aos="fade-up" data-aos-delay="200">
+                    <span class="w-8 h-8 bg-sky-500 text-white rounded-lg flex items-center justify-center font-bold text-sm mb-3">3</span>
+                    <h3 class="font-bold text-slate-900 text-sm mb-1">Proses Cleaning</h3>
+                    <p class="text-xs text-slate-600">Pembersihan mendalam menggunakan alat berstandar industri.</p>
+                </div>
+                <div class="p-5 bg-slate-50 rounded-2xl border border-slate-200 relative" data-aos="fade-up" data-aos-delay="300">
+                    <span class="w-8 h-8 bg-sky-500 text-white rounded-lg flex items-center justify-center font-bold text-sm mb-3">4</span>
+                    <h3 class="font-bold text-slate-900 text-sm mb-1">Uji Fungsi</h3>
+                    <p class="text-xs text-slate-600">Pengetesan dingin & kerapian bersama pemilik rumah.</p>
+                </div>
+                <div class="p-5 bg-slate-50 rounded-2xl border border-slate-200 relative" data-aos="fade-up" data-aos-delay="400">
+                    <span class="w-8 h-8 bg-emerald-500 text-white rounded-lg flex items-center justify-center font-bold text-sm mb-3">5</span>
+                    <h3 class="font-bold text-slate-900 text-sm mb-1">Garansi 30 Hari</h3>
+                    <p class="text-xs text-slate-600">Penerbitan nota digital & garansi servis ulang gratis.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROFIL TEKNISI -->
+    <section class="py-16 bg-slate-900 text-white border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12" data-aos="fade-up">
+                <span class="text-sky-400 font-bold text-xs uppercase tracking-widest">Keamanan Terjamin</span>
+                <h2 class="text-3xl font-extrabold text-white mt-1">Tim Teknisi Terverifikasi</h2>
+                <p class="text-slate-400 text-sm mt-2">Seluruh tim telah lalu uji sertifikasi dan latar belakang aman.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-8">
+                <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800 text-center" data-aos="fade-up">
+                    <div class="w-20 h-20 rounded-full mx-auto mb-4 bg-slate-800 border-2 border-sky-500 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&q=80" class="w-full h-full object-cover" alt="Teknisi 1">
+                    </div>
+                    <h3 class="font-bold text-lg text-white">Rudi Hermawan</h3>
+                    <p class="text-xs text-sky-400 font-semibold mb-2">Senior AC Technician</p>
+                    <span class="inline-block bg-slate-900 text-slate-300 text-[10px] px-2.5 py-1 rounded-full border border-slate-800">✓ Sertifikasi BNSP Pendingin</span>
+                </div>
+
+                <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800 text-center" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-20 h-20 rounded-full mx-auto mb-4 bg-slate-800 border-2 border-indigo-500 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80" class="w-full h-full object-cover" alt="Teknisi 2">
+                    </div>
+                    <h3 class="font-bold text-lg text-white">Siti Nurhaliza</h3>
+                    <p class="text-xs text-indigo-400 font-semibold mb-2">Hydro Vacuum Specialist</p>
+                    <span class="inline-block bg-slate-900 text-slate-300 text-[10px] px-2.5 py-1 rounded-full border border-slate-800">✓ Specialist Sanitasi Steril</span>
+                </div>
+
+                <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800 text-center" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-20 h-20 rounded-full mx-auto mb-4 bg-slate-800 border-2 border-emerald-500 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80" class="w-full h-full object-cover" alt="Teknisi 3">
+                    </div>
+                    <h3 class="font-bold text-lg text-white">Andi Wijaya</h3>
+                    <p class="text-xs text-emerald-400 font-semibold mb-2">Auto Detailing Expert</p>
+                    <span class="inline-block bg-slate-900 text-slate-300 text-[10px] px-2.5 py-1 rounded-full border border-slate-800">✓ Sertifikasi Paint Protection</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONI -->
+    <section id="testimoni" class="py-20 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12" data-aos="fade-up">
+                <span class="text-sky-600 font-bold text-xs uppercase tracking-widest">Ulasan Pelanggan</span>
+                <h2 class="text-3xl font-extrabold text-slate-900 mt-1">Kata Mereka Tentang Kami</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="p-6 bg-white rounded-2xl border border-slate-200 shadow-sm" data-aos="fade-up">
+                    <div class="flex text-amber-400 gap-1 mb-3">
+                        <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i><i data-lucide="star" class="w-4 h-4 fill-amber-400"></i><i data-lucide="star" class="w-4 h-4 fill-amber-400"></i><i data-lucide="star" class="w-4 h-4 fill-amber-400"></i><i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                    </div>
+                    <p class="text-xs text-slate-600 leading-relaxed mb-4">"Teknisinya datang tepat waktu. AC kamar tidur yang tadinya menetes air langsung beres dan dingin dingin banget. Kerjanya rapi paka terpal penampung."</p>
+                    <div class="font-bold text-slate-900 text-xs">Ibu Linda - <span class="text-slate-500 font-normal">Purwokerto Utara</span></div>
+                </div>
+
+                <div class="p-6 bg-white rounded-2xl border border-slate-200 shadow-sm" data-aos="fade-up" data-aos-delay="100">
+                    <div class="flex text-amber-400 gap-1 mb-3">
+                        <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i><i data-lucide="star" class="w-4 h-4 fill-amber-400"></i><i data-lucide="star" class="w-4 h-4 fill-amber-400"></i><i data-lucide="star" class="w-4 h-4 fill-amber-400"></i><i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                    </div>
+                    <p class="text-xs text-slate-600 leading-relaxed mb-4">"Hasil hydro vacuum kasur memuaskan banget. Air tangki penyedotnya sampai hitam pekat, kaget juga ternyata banyak debu. Anak saya sekarang jarang bersin pagi."</p>
+                    <div class="font-bold text-slate-900 text-xs">Pak Hendra - <span class="text-slate-500 font-normal">Purwokerto Selatan</span></div>
+                </div>
+
+                <div class="p-6 bg-white rounded-2xl border border-slate-200 shadow-sm" data-aos="fade-up" data-aos-delay="200">
+                    <div class="flex text-amber-400 gap-1 mb-3">
+                        <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i><i data-lucide="star" class="w-4 h-4 fill-amber-400"></i><i data-lucide="star" class="w-4 h-4 fill-amber-400"></i><i data-lucide="star" class="w-4 h-4 fill-amber-400"></i><i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                    </div>
+                    <p class="text-xs text-slate-600 leading-relaxed mb-4">"Sangat membantu buat yang sibuk. Mobil dicuci dan di-wax langsung di garasi rumah sambil kerja WFH. Hasil kilapnya oke punya!"</p>
+                    <div class="font-bold text-slate-900 text-xs">Mas Bagus - <span class="text-slate-500 font-normal">Baturraden</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="py-20 bg-white border-t border-slate-200">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <span class="text-sky-600 font-bold text-xs uppercase tracking-widest">Pertanyaan Umum</span>
+                <h2 class="text-3xl font-extrabold text-slate-900 mt-1">Frequently Asked Questions</h2>
+            </div>
+
+            <div class="space-y-4" data-aos="fade-up">
+                <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+                    <button onclick="toggleFaq(1)" class="w-full p-5 text-left font-bold text-sm text-slate-900 flex justify-between items-center gap-4">
+                        <span>Berapa lama masa garansi layanan NusaService?</span>
+                        <i id="faq-icon-1" data-lucide="chevron-down" class="w-5 h-5 text-slate-500 transition-transform"></i>
+                    </button>
+                    <div id="faq-ans-1" class="hidden px-5 pb-5 text-xs text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                        Seluruh pengerjaan AC dan perbaikan mendapatkan garansi resmi selama 30 hari. Jika terdapat kendala berulang seperti AC kurang dingin atau menetes air, teknisi kami akan datang melakukan perbaikan ulang gratis.
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+                    <button onclick="toggleFaq(2)" class="w-full p-5 text-left font-bold text-sm text-slate-900 flex justify-between items-center gap-4">
+                        <span>Apakah teknisi membawa peralatan lengkap sendiri?</span>
+                        <i id="faq-icon-2" data-lucide="chevron-down" class="w-5 h-5 text-slate-500 transition-transform"></i>
+                    </button>
+                    <div id="faq-ans-2" class="hidden px-5 pb-5 text-xs text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                        Ya, teknisi kami datang membawa seluruh peralatan profesional seperti mesin steam jet washer, plastik penampung air cuci, cairan pembersih ramah lingkungan, serta alat uji tekanan freon. Anda cukup menyediakan sumber listrik & air.
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+                    <button onclick="toggleFaq(3)" class="w-full p-5 text-left font-bold text-sm text-slate-900 flex justify-between items-center gap-4">
+                        <span>Metode pembayaran apa saja yang diterima?</span>
+                        <i id="faq-icon-3" data-lucide="chevron-down" class="w-5 h-5 text-slate-500 transition-transform"></i>
+                    </button>
+                    <div id="faq-ans-3" class="hidden px-5 pb-5 text-xs text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                        Kami menerima pembayaran Tunai (Cash) setelah pengerjaan selesai, Transfer Bank (BCA, Mandiri), serta Scan QRIS (BCA, GoPay, OVO, ShopeePay).
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FORM ORDER DEMO -->
+    <section id="pesan" class="py-20 bg-slate-900 text-white">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6">
+            <div class="bg-slate-950 border border-slate-800 rounded-3xl p-8 sm:p-12 shadow-2xl" data-aos="fade-up">
+                <div class="text-center mb-8">
+                    <span class="text-amber-400 font-bold text-xs uppercase tracking-widest">Simulasi Form</span>
+                    <h2 class="text-3xl font-extrabold text-white mt-1">Form Order Kedatangan (Demo)</h2>
+                    <p class="text-slate-400 text-xs mt-1">Form ini akan menyusun pesan teks format pemesanan ke WhatsApp.</p>
+                </div>
+
+                <form onsubmit="sendWAService(event)" class="space-y-5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label class="block text-xs font-semibold uppercase text-slate-400 mb-2">Nama Lengkap</label>
+                            <input type="text" id="srv-nama" required placeholder="Contoh: Budi Santoso" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-sky-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold uppercase text-slate-400 mb-2">Nomor WA</label>
+                            <input type="tel" id="srv-hp" required placeholder="081234567890" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-sky-500">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label class="block text-xs font-semibold uppercase text-slate-400 mb-2">Jenis Layanan</label>
+                            <select id="srv-jenis" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-sky-500">
+                                <option value="Cuci AC Split">Cuci AC Split</option>
+                                <option value="Hydro Vacuum Kasur">Hydro Vacuum Kasur</option>
+                                <option value="Cuci & Detailing Mobil">Cuci & Detailing Mobil</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold uppercase text-slate-400 mb-2">Jadwal Kedatangan</label>
+                            <input type="datetime-local" id="srv-waktu" required class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-sky-500">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-slate-400 mb-2">Alamat Lengkap</label>
+                        <textarea id="srv-alamat" rows="2" required placeholder="Jl. Soedirman No. 45" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-sky-500"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full bg-sky-500 hover:bg-sky-400 text-white font-bold py-4 rounded-xl transition-all shadow-lg shadow-sky-500/20 flex items-center justify-center gap-2">
+                        <i data-lucide="send" class="w-5 h-5"></i> Tes Kirim Order WA (Demo)
+                    </button>
+                </form>
+
+                <div class="mt-8 pt-6 border-t border-slate-800 text-center">
+                    <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block mb-3">Metode Pembayaran yang Diterima</span>
+                    <div class="flex flex-wrap justify-center items-center gap-4 text-xs font-bold text-slate-400">
+                        <span class="bg-slate-900 border border-slate-800 px-3 py-1.5 rounded-lg text-emerald-400">QRIS All Payment</span>
+                        <span class="bg-slate-900 border border-slate-800 px-3 py-1.5 rounded-lg">BCA</span>
+                        <span class="bg-slate-900 border border-slate-800 px-3 py-1.5 rounded-lg">Mandiri</span>
+                        <span class="bg-slate-900 border border-slate-800 px-3 py-1.5 rounded-lg text-amber-400">Tunai / Cash</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER DISCLAIMER DEMO -->
+    <footer class="bg-slate-950 text-slate-500 text-xs py-8 border-t border-slate-800 text-center">
+        <div class="max-w-7xl mx-auto px-4 space-y-2">
+            <p>© 2026 NusaService Home Service. Seluruh hak cipta dilindungi.</p>
+            <p class="text-amber-400/90 font-medium italic">
+                *DISCLAIMER: Situs web ini dibuat secara eksklusif untuk tujuan contoh/demonstrasi UI/UX portofolio. Tidak mewakili bisnis operasional nyata mana pun.
+            </p>
+        </div>
+    </footer>
+
+    <!-- FLOATING WA BUTTON -->
+    <a href="https://wa.me/6281234567890?text=Halo,%20saya%20mencoba%20demo%20website%20NusaService" target="_blank" 
+       class="fixed bottom-6 right-6 bg-emerald-500 text-white p-4 rounded-full shadow-2xl z-40 hover:bg-emerald-600 transition-all pulse-wa flex items-center justify-center">
+        <i data-lucide="message-circle" class="w-7 h-7"></i>
+    </a>
+
+    <!-- SCRIPTS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        lucide.createIcons();
+        AOS.init({ duration: 800, once: true });
+
+        // Status Operasional
+        function checkStatus() {
+            const h = new Date().getHours();
+            const el = document.getElementById('service-status');
+            if (h >= 8 && h < 20) {
+                el.innerHTML = `<span class="w-2.5 h-2.5 bg-emerald-500 rounded-full animate-ping"></span><span class="text-emerald-400 font-bold">Teknisi Ready (Demo)</span> (08.00 - 20.00 WIB)`;
+            } else {
+                el.innerHTML = `<span class="w-2.5 h-2.5 bg-amber-500 rounded-full"></span><span class="text-amber-400 font-bold">Jam Istirahat (Demo)</span> (Bisa Booking Jadwal Besok)`;
+            }
+        }
+        checkStatus();
+
+        // Kalkulator Harga
+        let currentQty = 1;
+        const prices = { ac: 75000, hydro: 150000, car: 120000 };
+
+        function updateQty(change) {
+            currentQty = Math.max(1, currentQty + change);
+            document.getElementById('calc-qty').innerText = currentQty;
+            calculatePrice();
+        }
+
+        function calculatePrice() {
+            const type = document.querySelector('input[name="calc-type"]:checked').value;
+            let unitPrice = prices[type];
+            let total = unitPrice * currentQty;
+
+            const discountNote = document.getElementById('calc-discount-note');
+            if (currentQty >= 3) {
+                total = total * 0.85;
+                discountNote.classList.remove('hidden');
+            } else {
+                discountNote.classList.add('hidden');
+            }
+
+            document.getElementById('calc-total').innerText = 'Rp ' + total.toLocaleString('id-ID');
+        }
+
+        function orderFromCalc() {
+            const type = document.querySelector('input[name="calc-type"]:checked').value;
+            const total = document.getElementById('calc-total').innerText;
+            const msg = `Halo NusaService (DEMO), saya mencoba pesan via kalkulator:%0A- Layanan: ${type.toUpperCase()}%0A- Jumlah: ${currentQty} unit%0A- Estimasi Biaya: ${total}`;
+            window.open(`https://wa.me/6281234567890?text=${msg}`, '_blank');
+        }
+
+        // Comparison Slider
+        function updateCompareSlider(id, val) {
+            document.getElementById(`after-clip-${id}`).style.width = val + '%';
+        }
+
+        // FAQ Accordion
+        function toggleFaq(id) {
+            const ans = document.getElementById(`faq-ans-${id}`);
+            const icon = document.getElementById(`faq-icon-${id}`);
+            ans.classList.toggle('hidden');
+            icon.classList.toggle('rotate-180');
+        }
+
+        // Countdown Promo
+        let time = 16335;
+        setInterval(() => {
+            if (time <= 0) return;
+            time--;
+            const h = String(Math.floor(time / 3600)).padStart(2, '0');
+            const m = String(Math.floor((time % 3600) / 60)).padStart(2, '0');
+            const s = String(time % 60).padStart(2, '0');
+            document.getElementById('countdown').innerText = `${h}j ${m}m ${s}s`;
+        }, 1000);
+
+        // Form WA Order Demo
+        function sendWAService(e) {
+            e.preventDefault();
+            const nama = document.getElementById('srv-nama').value;
+            const hp = document.getElementById('srv-hp').value;
+            const jenis = document.getElementById('srv-jenis').value;
+            const waktu = document.getElementById('srv-waktu').value;
+            const alamat = document.getElementById('srv-alamat').value;
+
+            const message = `Halo NusaService (DEMO PORTFOLIO), saya mencoba form pemesanan:%0A%0A` +
+                            `*Nama:* ${nama}%0A` +
+                            `*HP:* ${hp}%0A` +
+                            `*Layanan:* ${jenis}%0A` +
+                            `*Waktu Kedatangan:* ${waktu}%0A` +
+                            `*Alamat:* ${alamat}`;
+
+            window.open(`https://wa.me/6281234567890?text=${message}`, '_blank');
+        }
+    </script>
+</body>
+</html>
